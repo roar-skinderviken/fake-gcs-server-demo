@@ -21,8 +21,8 @@ dependencies {
     testRuntimeOnly(libs.junit.platform.launcher)
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.assertj.core)
+    testImplementation(platform(libs.testcontainers.bom))
     testImplementation(libs.testcontainers.junit)
-    testRuntimeOnly(libs.testcontainers.gcloud)
 }
 
 tasks.test {
