@@ -5,7 +5,6 @@ import com.google.cloud.storage.BlobId;
 import com.google.cloud.storage.BlobInfo;
 import com.google.cloud.storage.Storage;
 import com.google.cloud.storage.StorageOptions;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,7 +27,7 @@ class StorageTestcontainersTest {
     @SuppressWarnings("resource")
     @Container
     private static final GenericContainer<?> STORAGE_CONTAINER =
-            new GenericContainer<>(DockerImageName.parse("fsouza/fake-gcs-server:latest"))
+            new GenericContainer<>(DockerImageName.parse("fsouza/fake-gcs-server:1.56.1"))
                     .withExposedPorts(4443)
                     .withClasspathResourceMapping("data", "/data", BindMode.READ_WRITE)
                     .withCreateContainerCmdModifier(cmd ->
@@ -36,14 +35,10 @@ class StorageTestcontainersTest {
 
     @BeforeAll
     static void beforeAll() {
-        STORAGE_CONTAINER.start();
-
         @SuppressWarnings("HttpUrlsUsage")
         var storageHost = String.format("http://%s:%d",
                 STORAGE_CONTAINER.getHost(),
                 STORAGE_CONTAINER.getFirstMappedPort());
-
-        System.setProperty(STORAGE_HOST_PROPERTY, storageHost);
 
         storage = StorageOptions.newBuilder()
                 .setHost(storageHost)
@@ -51,11 +46,6 @@ class StorageTestcontainersTest {
                 .setProjectId("integration-test")
                 .build()
                 .getService();
-    }
-
-    @AfterAll
-    static void afterAll() {
-        STORAGE_CONTAINER.stop();
     }
 
     @BeforeEach
@@ -76,7 +66,6 @@ class StorageTestcontainersTest {
         assertEquals("a-file", getBlob("a-file").getName());
     }
 
-    private static final String STORAGE_HOST_PROPERTY = "storage.host";
     static final String TEST_BUCKET = "test-bucket";
 
     private void createTestBlob() {

@@ -1,6 +1,5 @@
 [versions]
 junit-jupiter-version = "6.1.3"
-assertj-core-version = "3.27.7"
 testcontainers-version = "2.0.5"
 google-cloud-storage-version = "2.82.0"
 junit-platform-launcher-version = "6.1.3"
@@ -9,6 +8,5 @@ junit-platform-launcher-version = "6.1.3"
 google-cloud-storage = { module = "com.google.cloud:google-cloud-storage", version.ref = "google-cloud-storage-version" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter-version" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit-platform-launcher-version" }
-assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj-core-version" }
 testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version.ref = "testcontainers-version" }
 testcontainers-junit = { module = "org.testcontainers:testcontainers-junit-jupiter" }
